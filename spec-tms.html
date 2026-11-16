@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разработка TMS для «Арвато Рус» — пример отрывка ТЗ — Малинина Наталья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      padding: 9rem 6rem 3rem;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: end;
+    }
+    .breadcrumb { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { margin: 0 0.6rem; }
+    .page-title { font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; max-width: 20ch; }
+    .page-company { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.05em; margin-top: 1.25rem; }
+    .page-count { font-family: var(--serif); font-size: 6rem; font-weight: 300; color: var(--accent-light); line-height: 1; letter-spacing: -0.04em; align-self: center; }
+
+    /* ── ПРОСМОТРЩИК ДОКУМЕНТА ── */
+    .viewer {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      height: calc(100vh - 4.5rem);
+      border-bottom: 1px solid var(--rule);
+    }
+    .viewer-pages {
+      position: relative;
+      overflow-y: auto;
+      background: #e9e5df;
+      padding: 2.5rem 2rem;
+    }
+    .doc-page {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 2rem;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(26, 23, 20, 0.12), 0 6px 20px rgba(26, 23, 20, 0.08);
+      aspect-ratio: 595 / 842;
+    }
+    .doc-page:last-child { margin-bottom: 0; }
+    .doc-page img { display: block; width: 100%; height: 100%; }
+
+    .viewer-thumbs {
+      position: relative;
+      overflow-y: auto;
+      border-left: 1px solid var(--rule);
+      padding: 1.25rem 1.25rem 2rem;
+      background: var(--cream);
+    }
+    .thumbs-title { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1rem; }
+    .thumb {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin-bottom: 1.1rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--sans);
+    }
+    .thumb img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 595 / 842;
+      background: #fff;
+      border: 2px solid var(--rule);
+      transition: border-color 0.2s;
+    }
+    .thumb:hover img { border-color: var(--accent-light); }
+    .thumb.active img { border-color: var(--accent); }
+    .thumb span { display: block; font-size: 0.72rem; color: var(--ink-light); margin-top: 0.4rem; }
+    .thumb.active span { color: var(--accent); font-weight: 500; }
+
+    .back-row { padding: 3rem 6rem 5rem; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--rule);
+      transition: all 0.2s;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .back-link::before { content: '← '; }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 9rem 1.75rem 3rem; grid-template-columns: 1fr; }
+      .page-count { display: none; }
+      .viewer { grid-template-columns: 1fr 88px; }
+      .viewer-pages { padding: 1rem 0.75rem; }
+      .doc-page { margin-bottom: 1rem; }
+      .viewer-thumbs { padding: 0.75rem 0.6rem; }
+      .thumbs-title { display: none; }
+      .back-row { padding: 2rem 1.75rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Н. Малинина</a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Услуги</a></li>
+      <li><a href="index.html#portfolio">Портфолио</a></li>
+      <li><a href="index.html#experience">Опыт</a></li>
+      <li><a href="index.html#skills">Навыки</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero reveal">
+    <div>
+      <p class="breadcrumb"><a href="index.html">Портфолио</a><span>/</span><a href="portfolio-specs.html">Технические задания</a><span>/</span>Пример отрывка ТЗ</p>
+      <h1 class="page-title">Разработка TMS для компании «Арвато Рус»</h1>
+      <p class="page-company">Техническое задание · Отрывок документа</p>
+    </div>
+    <div class="page-count">21</div>
+  </div>
+
+  <div class="viewer">
+    <div class="viewer-pages" id="pages"></div>
+    <aside class="viewer-thumbs" id="thumbs" aria-label="Страницы документа">
+      <p class="thumbs-title">Страницы</p>
+    </aside>
+  </div>
+
+  <div class="back-row reveal">
+    <a href="portfolio-specs.html" class="back-link">Ко всем техническим заданиям</a>
+  </div>
+
+  <footer>
+    <span class="footer-name">Малинина Наталья — Технический писатель · UX-редактор · Системный аналитик</span>
+    <span class="footer-copy">© 2025</span>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('in'), i * 100);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ── ПРОСМОТРЩИК ──
+    const PAGE_COUNT = 21;
+    const pagesEl = document.getElementById('pages');
+    const thumbsEl = document.getElementById('thumbs');
+    const pad = n => String(n).padStart(2, '0');
+    const pages = [];
+    const thumbs = [];
+
+    for (let n = 1; n <= PAGE_COUNT; n++) {
+      const page = document.createElement('div');
+      page.className = 'doc-page';
+      page.id = 'page-' + n;
+      const img = document.createElement('img');
+      img.src = `img/spec-tms/page-${pad(n)}.jpg`;
+      img.alt = `Страница ${n} из ${PAGE_COUNT}`;
+      img.loading = n <= 2 ? 'eager' : 'lazy';
+      page.appendChild(img);
+      pagesEl.appendChild(page);
+      pages.push(page);
+
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'thumb';
+      thumb.setAttribute('aria-label', 'Перейти к странице ' + n);
+      thumb.innerHTML = `<img src="img/spec-tms/thumb-${pad(n)}.jpg" alt="" loading="lazy"><span>${n}</span>`;
+      thumb.addEventListener('click', () => {
+        pagesEl.scrollTo({ top: page.offsetTop - 24, behavior: 'smooth' });
+      });
+      thumbsEl.appendChild(thumb);
+      thumbs.push(thumb);
+    }
+
+    // Подсвечиваем в списке страницу, которая занимает середину области просмотра
+    let current = 0;
+    function setActive(i) {
+      if (thumbs[current]) thumbs[current].classList.remove('active');
+      current = i;
+      thumbs[i].classList.add('active');
+      const t = thumbs[i];
+      if (t.offsetTop < thumbsEl.scrollTop || t.offsetTop + t.offsetHeight > thumbsEl.scrollTop + thumbsEl.clientHeight) {
+        thumbsEl.scrollTo({ top: t.offsetTop - thumbsEl.clientHeight / 3, behavior: 'smooth' });
+      }
+    }
+    function updateActive() {
+      const mid = pagesEl.scrollTop + pagesEl.clientHeight / 2;
+      let i = pages.findIndex(p => p.offsetTop + p.offsetHeight > mid);
+      if (i === -1) i = pages.length - 1;
+      if (i !== current || !thumbs[i].classList.contains('active')) setActive(i);
+    }
+    pagesEl.addEventListener('scroll', () => requestAnimationFrame(updateActive), { passive: true });
+    setActive(0);
+  </script>
+</body>
+</html>
