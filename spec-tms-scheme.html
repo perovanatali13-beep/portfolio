@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разработка TMS для «Арвато Рус» — схема передачи данных — Малинина Наталья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      padding: 9rem 6rem 5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .breadcrumb { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { margin: 0 0.6rem; }
+    .page-title { font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; max-width: 20ch; }
+    .page-company { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.05em; margin-top: 1.25rem; }
+
+    .shots { padding: 5rem 6rem 6rem; }
+    .shots-intro { font-size: 0.9rem; line-height: 1.85; color: var(--ink-light); max-width: 62ch; margin-bottom: 3rem; }
+
+    .shot {
+      display: block;
+      padding: 0;
+      border: 1px solid var(--rule);
+      background: #fff;
+      cursor: zoom-in;
+      transition: border-color 0.2s;
+      width: 100%;
+      text-align: left;
+    }
+    .shot:hover { border-color: var(--accent); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot-caption {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink-light);
+      padding: 0.85rem 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .shot-caption em { color: var(--ink-faint); font-style: normal; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(26, 23, 20, 0.94);
+      display: flex;
+      padding: 3rem;
+      overflow: auto;
+      cursor: zoom-out;
+    }
+    /* По умолчанию схема вписана в экран; клик по ней показывает её в натуральную величину */
+    .lightbox img { display: block; margin: auto; max-width: 100%; max-height: 100%; background: #fff; cursor: zoom-in; }
+    .lightbox.zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.5rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--cream);
+      background: rgba(26, 23, 20, 0.8);
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+    .lightbox-hint {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      background: rgba(26, 23, 20, 0.8);
+      padding: 0.4rem 0.9rem;
+      border-radius: 1rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .back-row { padding: 0 6rem 5rem; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--rule);
+      transition: all 0.2s;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .back-link::before { content: '← '; }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 9rem 1.75rem 4rem; }
+      .shots { padding: 3rem 1.75rem; }
+      .back-row { padding: 0 1.75rem 3rem; }
+      .lightbox { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Н. Малинина</a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Услуги</a></li>
+      <li><a href="index.html#portfolio">Портфолио</a></li>
+      <li><a href="index.html#experience">Опыт</a></li>
+      <li><a href="index.html#skills">Навыки</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero reveal">
+    <p class="breadcrumb"><a href="index.html">Портфолио</a><span>/</span><a href="portfolio-specs.html">Технические задания</a><span>/</span>Схема передачи данных</p>
+    <h1 class="page-title">Разработка TMS для компании «Арвато Рус»</h1>
+    <p class="page-company">Приложение №2 к техническому заданию · Сбор и передача данных TMS</p>
+  </div>
+
+  <div class="shots">
+    <p class="shots-intro reveal">Схема показывает, откуда TMS получает данные — из OMS заказчиков, SAP/FullHouse, WMS и API служб доставки, — как они собираются в хранилище и какие отчёты из них формируются.</p>
+
+    <button class="shot reveal" type="button">
+      <img src="img/spec-tms/data-flow.png" alt="Схема сбора и передачи данных TMS: источники данных, хранилище данных TMS «Арвато Рус» и формируемые отчёты" width="2104" height="1357">
+      <span class="shot-caption">Сбор и передача данных TMS <em>· нажмите, чтобы открыть на весь экран</em></span>
+    </button>
+  </div>
+
+  <div class="back-row reveal">
+    <a href="portfolio-specs.html" class="back-link">Ко всем техническим заданиям</a>
+  </div>
+
+  <footer>
+    <span class="footer-name">Малинина Наталья — Технический писатель · UX-редактор · Системный аналитик</span>
+    <span class="footer-copy">© 2025</span>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('in'), i * 100);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ── LIGHTBOX ──
+    let lightbox = null;
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.remove();
+      lightbox = null;
+      document.body.style.overflow = '';
+    }
+
+    function openLightbox(src, alt) {
+      closeLightbox();
+      lightbox = document.createElement('div');
+      lightbox.className = 'lightbox';
+
+      const close = document.createElement('button');
+      close.className = 'lightbox-close';
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Закрыть');
+      close.innerHTML = '&times;';
+      lightbox.appendChild(close);
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt;
+      lightbox.appendChild(img);
+
+      const hint = document.createElement('span');
+      hint.className = 'lightbox-hint';
+      hint.textContent = 'Нажмите на схему, чтобы увеличить · Esc — закрыть';
+      lightbox.appendChild(hint);
+
+      // Клик по схеме переключает «вписать в экран» / «натуральный размер», клик по фону закрывает
+      lightbox.addEventListener('click', e => {
+        if (e.target === img) {
+          const box = img.getBoundingClientRect();
+          const fx = (e.clientX - box.left) / box.width;
+          const fy = (e.clientY - box.top) / box.height;
+          const zoomed = lightbox.classList.toggle('zoomed');
+          hint.textContent = zoomed ? 'Нажмите на схему, чтобы уменьшить · Esc — закрыть' : 'Нажмите на схему, чтобы увеличить · Esc — закрыть';
+          if (zoomed) {
+            // Прокручиваем так, чтобы место клика оказалось в центре экрана
+            lightbox.scrollLeft = img.offsetLeft + fx * img.offsetWidth - lightbox.clientWidth / 2;
+            lightbox.scrollTop = img.offsetTop + fy * img.offsetHeight - lightbox.clientHeight / 2;
+          }
+        } else {
+          closeLightbox();
+        }
+      });
+
+      document.body.appendChild(lightbox);
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.querySelectorAll('.shot').forEach(btn => {
+      const img = btn.querySelector('img');
+      btn.setAttribute('aria-label', 'Открыть на весь экран: ' + img.alt);
+      btn.addEventListener('click', () => openLightbox(img.src, img.alt));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
