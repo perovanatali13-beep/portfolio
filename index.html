@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Малинина Наталья — Разработчик сайтов · Технический писатель · UX-редактор</title>
+  <title>Малинина Наталья — Разработчик сайтов · Технический писатель</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -298,7 +298,7 @@
     /* ── SERVICES ── */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--rule);
     }
 
@@ -682,7 +682,7 @@
       .service-card { border-bottom: 1px solid var(--rule); }
       .service-card:nth-child(odd) { border-right: 1px solid var(--rule); }
       .service-card:nth-last-child(-n+2):nth-child(odd):last-child { border-bottom: none; }
-      .service-card:last-child { border-bottom: none; }
+      .service-card:last-child { border-bottom: none; border-right: none; grid-column: 1 / -1; }
       .cases-grid { grid-template-columns: 1fr; }
       .exp-layout { grid-template-columns: 1fr; gap: 3.5rem; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -727,7 +727,6 @@
       <div class="hero-roles">
         <span class="role-chip">Разработчик сайтов</span>
         <span class="role-chip">Технический писатель</span>
-        <span class="role-chip">UX-редактор</span>
         <span class="role-chip">Системный аналитик</span>
       </div>
       <p class="hero-bio">
@@ -767,11 +766,6 @@
         <div class="service-index">③</div>
         <h3 class="service-title">Технические задания</h3>
         <p class="service-desc">Превращаю требования бизнеса в документ, по которому можно разрабатывать продукт. Интервьюирую заказчиков, собираю требования, описываю архитектуру, API и бизнес-процессы. Снимаю вопросы до начала разработки.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-index">④</div>
-        <h3 class="service-title">UX-тексты и контент</h3>
-        <p class="service-desc">Пишу тексты, которые работают на продукт. Интерфейсные тексты: кнопки, онбординги, сообщения об ошибках, подсказки — каждый текст в интерфейсе это решение UX-задачи.</p>
       </div>
     </div>
   </section>
@@ -1129,7 +1123,7 @@
 
   <!-- Footer -->
   <footer>
-    <span class="footer-name">Малинина Наталья — Разработчик сайтов · Технический писатель · UX-редактор · Системный аналитик</span>
+    <span class="footer-name">Малинина Наталья — Разработчик сайтов · Технический писатель · Системный аналитик</span>
     <span class="footer-copy">© 2025</span>
   </footer>
 
