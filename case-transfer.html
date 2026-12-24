@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лендинг онлайн-бронирования трансферов Transfer 76 — Малинина Наталья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      padding: 9rem 6rem 5rem;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: end;
+    }
+    .breadcrumb { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { margin: 0 0.6rem; }
+    .page-title { font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; max-width: 20ch; }
+    .page-company { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.05em; margin-top: 1.25rem; }
+    .page-count { font-family: var(--serif); font-size: 6rem; font-weight: 300; color: var(--accent-light); line-height: 1; letter-spacing: -0.04em; align-self: center; }
+
+    .shots { padding: 5rem 6rem 6rem; }
+    .shots-intro { font-size: 0.9rem; line-height: 1.85; color: var(--ink-light); max-width: 62ch; margin-bottom: 4rem; }
+
+    .shot-group { border-bottom: 1px solid var(--rule); padding-bottom: 4rem; margin-bottom: 4rem; }
+    .shot-group:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .group-num { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .group-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 400; line-height: 1.2; margin-bottom: 1rem; max-width: 26ch; }
+    .group-desc { font-size: 0.9rem; line-height: 1.85; color: var(--ink-light); max-width: 62ch; margin-bottom: 2.5rem; }
+
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .shot {
+      display: block;
+      padding: 0;
+      border: 1px solid var(--rule);
+      background: #fff;
+      cursor: zoom-in;
+      transition: border-color 0.2s, transform 0.2s;
+      width: 100%;
+      text-align: left;
+    }
+    .shot:hover { border-color: var(--accent); transform: translateY(-2px); }
+    /* Полностраничные скриншоты очень длинные — в сетке показываем верх кадра */
+    .shot img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: top center; }
+    .shot-caption {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink-light);
+      padding: 0.85rem 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .shot-caption em { color: var(--ink-faint); font-style: normal; }
+
+    .case-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; max-width: 70ch; }
+    .case-list li { display: flex; gap: 1rem; font-size: 0.9rem; line-height: 1.7; color: var(--ink-light); }
+    .case-list li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+    .site-link { display: inline-block; margin-top: 2rem; font-size: 0.75rem; letter-spacing: 0.08em; text-decoration: none; color: var(--ink); padding: 0.6rem 1.25rem; border: 1px solid var(--rule); transition: all 0.2s; }
+    .site-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(26, 23, 20, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      overflow: auto;
+      cursor: zoom-out;
+    }
+    /* margin:auto центрирует короткие кадры и не обрезает верх длинных при прокрутке */
+    .lightbox img { display: block; margin: auto; max-width: min(100%, 1100px); height: auto; cursor: default; }
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--cream);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+
+    .back-row { padding: 0 6rem 5rem; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--rule);
+      transition: all 0.2s;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .back-link::before { content: '← '; }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 9rem 1.75rem 4rem; grid-template-columns: 1fr; }
+      .page-count { display: none; }
+      .shots { padding: 3rem 1.75rem; }
+      .back-row { padding: 0 1.75rem 3rem; }
+      .shot-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .lightbox { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Н. Малинина</a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Услуги</a></li>
+      <li><a href="index.html#portfolio">Портфолио</a></li>
+      <li><a href="index.html#experience">Опыт</a></li>
+      <li><a href="index.html#skills">Навыки</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero reveal">
+    <div>
+      <p class="breadcrumb"><a href="index.html">Портфолио</a><span>/</span><a href="portfolio-landings.html">Сайты и лендинги</a><span>/</span>Transfer 76</p>
+      <h1 class="page-title">Лендинг онлайн-бронирования трансферов Transfer 76</h1>
+      <p class="page-company">Коммерческий проект · Компания: Пролайн</p>
+    </div>
+    <div class="page-count">06</div>
+  </div>
+
+  <div class="shots">
+    <p class="shots-intro reveal">Отдельный лендинг для компании «Пролайн», которая возит пассажиров в аэропорты Москвы из Ярославля и соседних городов. Посетитель выбирает вид трансфера и бронирует поездку онлайн.</p>
+
+    <section class="shot-group reveal">
+      <h2 class="group-title">Что сделала</h2>
+      <ul class="case-list">
+        <li>Спроектировала самостоятельную посадочную страницу, нацеленную на заявки</li>
+        <li>Встроила готовый виджет бронирования и адаптировала его под смартфоны: он открывается в отдельном окне, без горизонтальной прокрутки</li>
+        <li>Настроила SEO: мета-теги, базовую семантику и структуру страницы под поисковый трафик</li>
+        <li>Подключила Яндекс Метрику, Вебмастер, Google Search Console и Google Аналитику</li>
+        <li>Собрала лендинг на Next.js (React, TypeScript) и разместила на Vercel</li>
+      </ul>
+    </section>
+
+    <section class="shot-group reveal">
+      <h2 class="group-title">Результат</h2>
+      <ul class="case-list">
+        <li>С сайта приходят обращения из поисковых систем</li>
+        <li>Лендинг разработан и запущен за 1 день</li>
+        <li>У компании появилась отдельная точка продаж, где удобно бронировать со смартфона</li>
+      </ul>
+      <a href="https://transfer76.online/" class="site-link" target="_blank" rel="noopener">Открыть лендинг Transfer 76 →</a>
+    </section>
+
+    <section class="shot-group reveal">
+      <h2 class="group-title">Скриншоты сайта</h2>
+
+      <div class="shot-grid">
+        <button class="shot" type="button">
+          <img src="img/case-transfer/site-1.png" alt="Первый экран лендинга: заголовок «Трансферы в аэропорты Москвы», кнопка бронирования и стоимость" loading="lazy">
+          <span class="shot-caption">Главный экран — трансферы в аэропорты Москвы</span>
+        </button>
+        <button class="shot" type="button">
+          <img src="img/case-transfer/site-2.png" alt="Карточки индивидуального и группового трансфера с условиями и ценами" loading="lazy">
+          <span class="shot-caption">Виды трансфера и стоимость — индивидуальный и групповой</span>
+        </button>
+        <button class="shot" type="button">
+          <img src="img/case-transfer/site-3.png" alt="Блок онлайн-бронирования: кнопка «Забронировать» и три шага оформления" loading="lazy">
+          <span class="shot-caption">Онлайн-бронирование — оформление в три шага</span>
+        </button>
+        <button class="shot" type="button">
+          <img src="img/case-transfer/site-4.png" alt="Виджет бронирования в отдельном окне: направление, аэропорт, число мест, дата и время рейса" loading="lazy">
+          <span class="shot-caption">Виджет бронирования в отдельном окне</span>
+        </button>
+        <button class="shot" type="button">
+          <img src="img/case-transfer/site-5.png" alt="Раздел «Вопросы и ответы» с раскрытым ответом о видах трансфера" loading="lazy">
+          <span class="shot-caption">Ответы на частые вопросы о заказе трансфера</span>
+        </button>
+        <button class="shot" type="button">
+          <img src="img/case-transfer/site-6.png" alt="Блок «О компании» со ссылкой на основной сайт proline24.ru" loading="lazy">
+          <span class="shot-caption">О компании — со ссылкой на основной сайт</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="back-row reveal">
+    <a href="portfolio-landings.html" class="back-link">Ко всем сайтам и лендингам</a>
+  </div>
+
+  <footer>
+    <span class="footer-name">Малинина Наталья — Технический писатель · UX-редактор · Системный аналитик</span>
+    <span class="footer-copy">© 2025</span>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('in'), i * 100);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ── LIGHTBOX ──
+    let lightbox = null;
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.remove();
+      lightbox = null;
+      document.body.style.overflow = '';
+    }
+
+    function openLightbox(src, alt) {
+      closeLightbox();
+      lightbox = document.createElement('div');
+      lightbox.className = 'lightbox';
+
+      const close = document.createElement('button');
+      close.className = 'lightbox-close';
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Закрыть');
+      close.innerHTML = '&times;';
+      lightbox.appendChild(close);
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt;
+      lightbox.appendChild(img);
+
+      // Длинные скриншоты нужно прокручивать, поэтому клик по самой картинке не закрывает
+      lightbox.addEventListener('click', e => {
+        if (e.target !== img) closeLightbox();
+      });
+
+      document.body.appendChild(lightbox);
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.querySelectorAll('.shot').forEach(btn => {
+      const img = btn.querySelector('img');
+      btn.setAttribute('aria-label', 'Открыть скриншот: ' + img.alt);
+      btn.addEventListener('click', () => openLightbox(img.src, img.alt));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
