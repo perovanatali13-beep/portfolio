@@ -257,10 +257,7 @@
 
     .section-header {
       display: grid;
-      grid-template-columns: 5.5rem 1fr;
-      gap: 2rem;
-      align-items: start;
-      margin-bottom: 5rem;
+      margin-bottom: 4rem;
     }
 
     .section-num {
@@ -420,7 +417,7 @@
 
     .portfolio-item {
       display: grid;
-      grid-template-columns: 3.5rem 1fr 2rem;
+      grid-template-columns: 1fr 2rem;
       gap: 1.5rem;
       align-items: center;
       padding: 2rem 2.5rem;
@@ -437,13 +434,7 @@
       padding-left: 3.5rem;
     }
 
-    .pi-num {
-      font-family: var(--serif);
-      font-size: 1rem;
-      color: var(--ink-faint);
-    }
-
-    .pi-body { display: flex; align-items: center; gap: 1rem; }
+    .pi-body { display: flex; flex-direction: column; gap: 0.35rem; }
     .pi-icon { font-size: 1.2rem; flex-shrink: 0; }
 
     .pi-title {
@@ -451,6 +442,8 @@
       font-size: 1.35rem;
       font-weight: 400;
     }
+
+    .pi-desc { font-size: 0.85rem; line-height: 1.7; color: var(--ink-light); }
 
     .pi-arrow {
       color: var(--ink-faint);
@@ -661,20 +654,12 @@
       color: var(--ink-faint);
     }
 
-    /* ── ANIMATIONS ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-
-    .reveal.in { opacity: 1; transform: none; }
-
     /* ── RESPONSIVE ── */
     @media (max-width: 1100px) {
       .hero { grid-template-columns: 1fr; }
-      .hero-right { display: none; }
-      .hero-left { padding: 9rem 4rem 6rem; border-right: none; }
+      .hero-right { order: -1; padding: 7rem 4rem 0; justify-content: flex-start; }
+      .hero-photo { width: 220px; }
+      .hero-left { padding: 2.5rem 4rem 6rem; border-right: none; }
       section { padding: 5rem 4rem; }
       .services-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -692,14 +677,19 @@
 
     @media (max-width: 768px) {
       section { padding: 4rem 1.75rem; }
-      .hero-left { padding: 8rem 1.75rem 5rem; }
+      .hero-right { padding: 6rem 1.75rem 0; }
+      .hero-photo { width: 160px; }
+      .hero-left { padding: 2rem 1.75rem 5rem; }
       footer { padding: 2rem 1.75rem; flex-direction: column; gap: 0.75rem; text-align: center; }
       .nav-links { display: none; }
       nav { padding: 1.1rem 1.75rem; }
       .section-header { grid-template-columns: 1fr; gap: 0.5rem; }
       .section-num { font-size: 3rem; }
       .skills-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .portfolio-item { grid-template-columns: 2rem 1fr 1.5rem; gap: 1rem; padding: 1.5rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card, .service-card:nth-child(odd) { border-right: none; border-bottom: 1px solid var(--rule); padding: 2rem 1.5rem; }
+      .service-card:last-child { border-bottom: none; }
+      .portfolio-item { grid-template-columns: 1fr 1.5rem; gap: 1rem; padding: 1.5rem 1.25rem; }
       .portfolio-item:hover { padding-left: 2rem; }
       .hero-name { font-size: clamp(3.5rem, 15vw, 6rem); }
     }
@@ -730,7 +720,7 @@
         <span class="role-chip">Системный аналитик</span>
       </div>
       <p class="hero-bio">
-        Более 13 лет в IT-продуктах. Превращаю сложное в понятное — для пользователей и разработчиков. Умею работать с данными, писать документацию, проектировать требования и создавать контент, который решает задачи бизнеса.
+        13 лет в IT: четыре года вела справку мобильных Яндекс Карт и Навигатора, до этого писала ТЗ и проектировала электронные курсы. Сейчас делаю сайты для малого бизнеса — от структуры и текстов до запуска и аналитики.
       </p>
       <div class="hero-cta">
         <a href="#portfolio" class="btn btn-primary">Смотреть портфолио</a>
@@ -738,32 +728,28 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="foto-new.png" alt="Фото" class="hero-photo">
+      <img src="img/photo.jpg" alt="Наталья Малинина" class="hero-photo" width="900" height="1017">
     </div>
   </div>
 
   <!-- Services -->
   <section id="services">
-    <div class="section-header reveal">
-      <div class="section-num">01</div>
+    <div class="section-header">
       <div class="section-title-group">
         <p class="section-label">Направления</p>
         <h2 class="section-title">Чем могу<br>быть полезна</h2>
       </div>
     </div>
-    <div class="services-grid reveal">
+    <div class="services-grid">
       <div class="service-card">
-        <div class="service-index">①</div>
         <h3 class="service-title">Сайты и лендинги</h3>
         <p class="service-desc">Создаю удобные и визуально аккуратные сайты. Собираю проекты в Tilda, работаю с AI-инструментами (vibe coding), подготавливаю контент, настраиваю аналитику и SEO. Помогаю сделать сайт понятным как для пользователей, так и для поисковых систем.</p>
       </div>
       <div class="service-card">
-        <div class="service-index">②</div>
         <h3 class="service-title">Справка и документация</h3>
         <p class="service-desc">Анализирую метрику, изучаю поисковые запросы, сверяюсь с базой знаний саппорта и переписываю так, чтобы пользователи находили ответы сами. Результат — меньше обращений в поддержку, больше трафика из поиска.</p>
       </div>
       <div class="service-card">
-        <div class="service-index">③</div>
         <h3 class="service-title">Технические задания</h3>
         <p class="service-desc">Превращаю требования бизнеса в документ, по которому можно разрабатывать продукт. Интервьюирую заказчиков, собираю требования, описываю архитектуру, API и бизнес-процессы. Снимаю вопросы до начала разработки.</p>
       </div>
@@ -772,46 +758,45 @@
 
   <!-- Portfolio -->
   <section id="portfolio">
-    <div class="section-header reveal">
-      <div class="section-num">02</div>
+    <div class="section-header">
       <div class="section-title-group">
         <p class="section-label">Работы</p>
         <h2 class="section-title">Портфолио</h2>
       </div>
     </div>
-    <div class="portfolio-list reveal">
+    <div class="portfolio-list">
       <a href="portfolio-landings.html" class="portfolio-item">
-        <span class="pi-num">01</span>
         <span class="pi-body">
           <span class="pi-title">Сайты, лендинги и презентации</span>
+          <span class="pi-desc">Портал города Газипаша, сайт волонтёров Caretta caretta, лендинг бронирования трансферов, презентации для «Пролайн».</span>
         </span>
         <span class="pi-arrow">→</span>
       </a>
       <a href="portfolio-docs.html" class="portfolio-item">
-        <span class="pi-num">02</span>
         <span class="pi-body">
           <span class="pi-title">Техническая документация и справка</span>
+          <span class="pi-desc">Справка мобильных Яндекс Карт, Навигатора и Яндекс Заправки.</span>
         </span>
         <span class="pi-arrow">→</span>
       </a>
       <a href="portfolio-specs.html" class="portfolio-item">
-        <span class="pi-num">03</span>
         <span class="pi-body">
           <span class="pi-title">Технические задания и системный анализ</span>
+          <span class="pi-desc">ТЗ на систему управления транспортом: требования, схемы потоков данных, API.</span>
         </span>
         <span class="pi-arrow">→</span>
       </a>
       <a href="portfolio-texts.html" class="portfolio-item">
-        <span class="pi-num">04</span>
         <span class="pi-body">
           <span class="pi-title">Тексты и интерфейсный контент</span>
+          <span class="pi-desc">Статьи для Т—Ж, статьи справки сервисов Яндекса, тексты для интерфейса Яндекс Вебмастера.</span>
         </span>
         <span class="pi-arrow">→</span>
       </a>
       <a href="portfolio-courses.html" class="portfolio-item">
-        <span class="pi-num">05</span>
         <span class="pi-body">
           <span class="pi-title">Электронные курсы и обучение</span>
+          <span class="pi-desc">Курсы для МТС, «Уралкалия» и СДО PRO Learning: охрана труда, закупки, производственный процесс.</span>
         </span>
         <span class="pi-arrow">→</span>
       </a>
@@ -823,14 +808,13 @@
        Чтобы вернуть блок, раскомментируйте секцию и верните нумерацию разделов. -->
   <!--
   <section id="cases">
-    <div class="section-header reveal">
-      <div class="section-num">03</div>
+    <div class="section-header">
       <div class="section-title-group">
         <p class="section-label">Опыт</p>
         <h2 class="section-title">Ключевые<br>кейсы</h2>
       </div>
     </div>
-    <div class="cases-grid reveal">
+    <div class="cases-grid">
       <a href="case-maps.html" class="case-card" style="text-decoration:none;color:inherit;display:block;">
         <div class="case-accent-bar"></div>
         <p class="case-tag">Яндекс · 2021–2025</p>
@@ -869,15 +853,14 @@
 
   <!-- Experience & Education -->
   <section id="experience">
-    <div class="section-header reveal">
-      <div class="section-num">03</div>
+    <div class="section-header">
       <div class="section-title-group">
         <p class="section-label">Резюме</p>
         <h2 class="section-title">Опыт и<br>образование</h2>
       </div>
     </div>
     <div class="exp-layout">
-      <div class="exp-column reveal">
+      <div class="exp-column">
         <p class="exp-column-label">Опыт работы</p>
         <div class="exp-item">
           <div class="exp-meta">
@@ -936,7 +919,7 @@
           <p class="exp-desc">Организация полевых исследований, анализ результатов опросов в SPSS.</p>
         </div>
       </div>
-      <div class="exp-column reveal">
+      <div class="exp-column">
         <p class="exp-column-label">Образование</p>
         <div class="exp-item">
           <div class="exp-meta">
@@ -994,15 +977,14 @@
 
   <!-- Skills -->
   <section id="skills">
-    <div class="section-header reveal">
-      <div class="section-num">04</div>
+    <div class="section-header">
       <div class="section-title-group">
         <p class="section-label">Компетенции</p>
         <h2 class="section-title">Навыки и<br>инструменты</h2>
       </div>
     </div>
     <div class="skills-grid">
-      <div class="reveal">
+      <div>
         <p class="skill-group-label">Пишу и редактирую</p>
         <div class="skill-tags">
           <span class="skill-tag">Техническая документация</span>
@@ -1014,7 +996,7 @@
           <span class="skill-tag">Статьи справки</span>
         </div>
       </div>
-      <div class="reveal">
+      <div>
         <p class="skill-group-label">Анализирую и проектирую</p>
         <div class="skill-tags">
           <span class="skill-tag">Сбор требований</span>
@@ -1025,7 +1007,7 @@
           <span class="skill-tag">Axure RP</span>
         </div>
       </div>
-      <div class="reveal">
+      <div>
         <p class="skill-group-label">Работаю с данными</p>
         <div class="skill-tags">
           <span class="skill-tag">Яндекс Метрика</span>
@@ -1037,7 +1019,7 @@
           <span class="skill-tag">SPSS</span>
         </div>
       </div>
-      <div class="reveal">
+      <div>
         <p class="skill-group-label">Инструменты</p>
         <div class="skill-tags">
           <span class="skill-tag">Markdown</span>
@@ -1056,7 +1038,7 @@
           <span class="skill-tag">vibe coding</span>
         </div>
       </div>
-      <div class="reveal">
+      <div>
         <p class="skill-group-label">Разработка обучения</p>
         <div class="skill-tags">
           <span class="skill-tag">Педагогический дизайн</span>
@@ -1066,7 +1048,7 @@
           <span class="skill-tag">Геймификация</span>
         </div>
       </div>
-      <div class="reveal">
+      <div>
         <p class="skill-group-label">Языки</p>
         <div class="skill-tags">
           <span class="skill-tag">Русский — родной</span>
@@ -1079,15 +1061,14 @@
 
   <!-- Contact -->
   <section id="contact">
-    <div class="section-header reveal">
-      <div class="section-num">05</div>
+    <div class="section-header">
       <div class="section-title-group">
         <p class="section-label">Связь</p>
         <h2 class="section-title">Контакты</h2>
       </div>
     </div>
     <div class="contact-layout">
-      <div class="reveal">
+      <div>
         <p class="contact-headline">
           Готова обсудить<br>
           ваш <em>проект</em> —<br>
@@ -1095,7 +1076,7 @@
           мессенджер
         </p>
       </div>
-      <div class="contact-links reveal">
+      <div class="contact-links">
         <a href="https://t.me/natali_m2" class="contact-link" target="_blank" rel="noopener">
           <div class="cl-icon"></div>
           <div>
@@ -1124,22 +1105,10 @@
   <!-- Footer -->
   <footer>
     <span class="footer-name">Малинина Наталья — Разработчик сайтов · Технический писатель · Системный аналитик</span>
-    <span class="footer-copy">© 2025</span>
+    <span class="footer-copy">© 2026</span>
   </footer>
 
   <script>
-    // Scroll reveal
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('in'), i * 90);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
     // Active nav highlight
     const sections = document.querySelectorAll('section[id], div[id="top"]');
     const links = document.querySelectorAll('.nav-links a');
