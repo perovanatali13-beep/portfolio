@@ -174,3 +174,18 @@ footer {
   .nav-links { display: none; }
   footer { padding: 2rem 1.75rem; flex-direction: column; gap: 0.75rem; text-align: center; }
 }
+
+/* ── ОТЗЫВ В КЕЙСЕ ── */
+.review { margin: 0 6rem 5rem; padding-top: 4rem; border-top: 1px solid var(--rule); }
+.review-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 400; line-height: 1.2; margin-bottom: 2rem; }
+.review-text { max-width: 66ch; padding-left: 2rem; border-left: 2px solid var(--accent); }
+.review-text p { font-size: 0.95rem; line-height: 1.85; color: var(--ink-light); }
+.review-text p + p { margin-top: 1rem; }
+.review-author { margin-top: 1.75rem; padding-left: calc(2rem + 2px); font-size: 0.95rem; font-weight: 500; }
+.review-author span { display: block; font-size: 0.78rem; font-weight: 300; color: var(--ink-light); }
+
+@media (max-width: 900px) {
+  .review { margin: 0 1.75rem 3rem; padding-top: 3rem; }
+  .review-text { padding-left: 1.25rem; }
+  .review-author { padding-left: calc(1.25rem + 2px); }
+}
